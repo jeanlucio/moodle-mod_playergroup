@@ -39,6 +39,7 @@ use core_privacy\local\request\writer;
  * - playergroup_meta (creatorid)
  * - playergroup_invites (senderid, receiverid)
  * - playergroup_qualified (userid)
+ * The groups the activity creates and their members are kept by the core groups subsystem.
  *
  * @package    mod_playergroup
  * @copyright  2026 Jean Lúcio
@@ -55,12 +56,16 @@ class provider implements
      * @return collection A listing of user data stored through this system.
      */
     public static function get_metadata(collection $collection): collection {
+        // Left out on purpose: groupid and playergroupid tie the row to the group and the activity, privacy and
+        // the hashed password are settings of the group, and timemodified says only that the row changed.
         $collection->add_database_table('playergroup_meta', [
             'creatorid'   => 'privacy:metadata:creatorid',
             'badge'       => 'privacy:metadata:badge',
             'timecreated' => 'privacy:metadata:timecreated',
         ], 'privacy:metadata:playergroup_meta');
 
+        // Left out on purpose: groupid and playergroupid tie the invite to the group and the activity, and
+        // timemodified says only that the row changed.
         $collection->add_database_table('playergroup_invites', [
             'senderid'    => 'privacy:metadata:senderid',
             'receiverid'  => 'privacy:metadata:receiverid',
@@ -72,6 +77,8 @@ class provider implements
             'userid'        => 'privacy:metadata:userid',
             'timequalified' => 'privacy:metadata:timequalified',
         ], 'privacy:metadata:playergroup_qualified');
+
+        $collection->add_subsystem_link('core_group', [], 'privacy:metadata:core_group');
 
         return $collection;
     }

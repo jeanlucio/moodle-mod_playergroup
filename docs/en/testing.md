@@ -20,8 +20,8 @@ against the full matrix (Moodle 4.5 → 5.x, PostgreSQL & MariaDB).
 | `completion/custom_completion_test.php` | 8 | Custom completion rule `completionjoingroup`: follows the qualification, not the current membership; descriptions, sort order and the rules listed on the course page |
 | `backup/restore_test.php` | 14 | Backup/restore round trip with and without user data; foreign keys remapped, rows without their group or person dropped; the opening/closing dates follow the new course start; the restore brings one event of each kind, and a backup made before the events existed gets them too |
 | `local/group_lock_test.php` | 3 | Lock acquired when free; `grouplockbusy` when held by a genuinely different database connection; another activity's lock is never blocked |
-| `privacy/provider_test.php` | 20 | Metadata declaration (every column declared or left out on purpose), context and user discovery, export, and deletion by user, by list and by context, including handing a leader's group over |
-| **Subtotal** | **162** | |
+| `privacy/provider_test.php` | 21 | Metadata declaration (every column declared or left out on purpose, and the link to the groups subsystem), context and user discovery, export, and deletion by user, by list and by context, including handing a leader's group over |
+| **Subtotal** | **163** | |
 
 ### Domain classes and events (`tests/local/`, `tests/event/`)
 
@@ -77,13 +77,13 @@ against the full matrix (Moodle 4.5 → 5.x, PostgreSQL & MariaDB).
 | `api/group_info_test.php` | 6 | No group returns null; a group's summary; default badge; bulk badge lookup; empty input; a group without PlayerGroup metadata is omitted |
 | **Subtotal** | **6** | |
 
-| **Grand Total** | **437** | |
+| **Grand Total** | **438** | |
 
 ```bash
 vendor/bin/phpunit --testsuite mod_playergroup
 ```
 
-"Cases" counts the test methods; data providers expand some of them, and PHPUnit executes 455 tests in all.
+"Cases" counts the test methods; data providers expand some of them, and PHPUnit executes 456 tests in all.
 
 **Line coverage** (`moodle-coverage`, PHPUnit + Xdebug, measured by what the tests execute): **98.9%** of the plugin logic. 38 of the 45 files with logic are at 100%, including every event class, `calendar`, `grades`, `participation` and `groups_report`; the others:
 

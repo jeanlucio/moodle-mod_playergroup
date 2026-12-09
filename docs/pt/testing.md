@@ -20,8 +20,8 @@ Todo push de CI executa a matriz completa (Moodle 4.5 → 5.x, PostgreSQL e Mari
 | `completion/custom_completion_test.php` | 8 | Regra de conclusão `completionjoingroup`: segue a qualificação, não a participação atual; descrições, ordem e as regras listadas na página do curso |
 | `backup/restore_test.php` | 14 | Ciclo de backup/restore com e sem dados de usuário; chaves remapeadas, linhas sem o grupo ou a pessoa descartadas; as datas de abertura/encerramento acompanham o novo início do curso; o restore traz um evento de cada tipo, e um backup anterior aos eventos também os recebe |
 | `local/group_lock_test.php` | 3 | Lock obtido quando livre; `grouplockbusy` quando mantido por uma conexão de banco realmente diferente; o lock de outra atividade nunca é bloqueado |
-| `privacy/provider_test.php` | 20 | Declaração de metadados (toda coluna declarada ou deixada de fora de propósito), descoberta de contextos e usuários, exportação e exclusão por usuário, por lista e por contexto, incluindo repassar o grupo de um líder |
-| **Subtotal** | **162** | |
+| `privacy/provider_test.php` | 21 | Declaração de metadados (toda coluna declarada ou deixada de fora de propósito, e o vínculo com o subsistema de grupos), descoberta de contextos e usuários, exportação e exclusão por usuário, por lista e por contexto, incluindo repassar o grupo de um líder |
+| **Subtotal** | **163** | |
 
 ### Classes de domínio e eventos (`tests/local/`, `tests/event/`)
 
@@ -77,13 +77,13 @@ Todo push de CI executa a matriz completa (Moodle 4.5 → 5.x, PostgreSQL e Mari
 | `api/group_info_test.php` | 6 | Sem grupo devolve nulo; resumo do grupo; emblema padrão; busca de emblemas em lote; entrada vazia; grupo sem metadados do PlayerGroup é omitido |
 | **Subtotal** | **6** | |
 
-| **Total Geral** | **437** | |
+| **Total Geral** | **438** | |
 
 ```bash
 vendor/bin/phpunit --testsuite mod_playergroup
 ```
 
-"Casos" conta os métodos de teste; os data providers expandem alguns deles, e o PHPUnit executa 455 testes no total.
+"Casos" conta os métodos de teste; os data providers expandem alguns deles, e o PHPUnit executa 456 testes no total.
 
 **Cobertura de linhas** (`moodle-coverage`, PHPUnit + Xdebug, medida pelo que os testes executam): **98.9%** da lógica do plugin. 38 dos 45 arquivos com lógica estão em 100%, incluindo todas as classes de evento, `calendar`, `grades`, `participation` e `groups_report`; os demais:
 

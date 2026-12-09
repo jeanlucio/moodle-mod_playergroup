@@ -162,6 +162,7 @@ $string['pluginadministration'] = 'PlayerGroup administration';
 $string['pluginname'] = 'PlayerGroup';
 $string['privacy'] = 'Privacy';
 $string['privacy:metadata:badge'] = 'The emoji or short text the user chose as the badge of the group they created.';
+$string['privacy:metadata:core_group'] = 'The activity creates groups in the course and adds students to them through the groups subsystem, which keeps the groups and their members.';
 $string['privacy:metadata:creatorid'] = 'The ID of the user who created the group.';
 $string['privacy:metadata:playergroup_invites'] = 'Stores group invitations sent and received by students.';
 $string['privacy:metadata:playergroup_meta'] = 'Stores metadata for groups created by students in this activity.';

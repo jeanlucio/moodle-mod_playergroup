@@ -113,6 +113,21 @@ final class provider_test extends provider_testcase {
     }
 
     /**
+     * Test that the metadata points to the groups subsystem, where the groups the activity creates and their
+     * members are kept.
+     */
+    public function test_get_metadata_links_the_groups_subsystem(): void {
+        $links = array_filter(
+            provider::get_metadata(new collection('mod_playergroup'))->get_collection(),
+            fn($item) => $item instanceof \core_privacy\local\metadata\types\subsystem_link
+        );
+        $names = array_map(fn($item) => $item->get_name(), $links);
+
+        $this->assertContains('core_group', $names);
+        $this->assertSame('privacy:metadata:core_group', reset($links)->get_summary());
+    }
+
+    /**
      * Test that the creator's context is returned.
      */
     public function test_get_contexts_for_userid_creator(): void {

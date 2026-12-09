@@ -9,13 +9,13 @@ PostgreSQL & MariaDB).
 
 | Area | Files | Cases |
 |------|------:|------:|
-| Core (`lib_test.php`, grading, completion, locking, upgrade, backup, privacy) | 12 | 162 |
+| Core (`lib_test.php`, grading, completion, locking, upgrade, backup, privacy) | 12 | 163 |
 | Domain classes and events (`tests/local/`, `tests/event/`) | 10 | 72 |
 | Web services (`tests/external/`) | 9 | 161 |
 | Reports & exports (`tests/controller/`) | 2 | 8 |
 | Output & mobile app (`tests/output/`) | 2 | 28 |
 | Public API (`tests/api/`) | 1 | 6 |
-| **Grand Total** | **36** | **437** |
+| **Grand Total** | **36** | **438** |
 
 ```bash
 vendor/bin/phpunit --testsuite mod_playergroup

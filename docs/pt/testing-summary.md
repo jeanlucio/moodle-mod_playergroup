@@ -9,13 +9,13 @@ PostgreSQL e MariaDB).
 
 | Área | Arquivos | Casos |
 |------|---------:|------:|
-| Núcleo (`lib_test.php`, notas, conclusão, locks, upgrade, backup, privacidade) | 12 | 162 |
+| Núcleo (`lib_test.php`, notas, conclusão, locks, upgrade, backup, privacidade) | 12 | 163 |
 | Classes de domínio e eventos (`tests/local/`, `tests/event/`) | 10 | 72 |
 | Web services (`tests/external/`) | 9 | 161 |
 | Relatórios e exportações (`tests/controller/`) | 2 | 8 |
 | Saída e app mobile (`tests/output/`) | 2 | 28 |
 | API pública (`tests/api/`) | 1 | 6 |
-| **Total Geral** | **36** | **437** |
+| **Total Geral** | **36** | **438** |
 
 ```bash
 vendor/bin/phpunit --testsuite mod_playergroup
