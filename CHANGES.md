@@ -2,6 +2,14 @@
 
 All notable changes to PlayerGroup are documented in this file.
 
+## [v1.5.1] — 2026-12-10
+
+### Changed
+
+- New activity icon: an original joystick drawing in place of the Bootstrap Icons one.
+- The privacy registry of the site now says that the activity creates groups in the course and adds
+  students to them, kept by Moodle's groups subsystem.
+
 ## [v1.5.0] — 2026-10-19
 
 ### Added
