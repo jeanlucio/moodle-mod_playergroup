@@ -114,4 +114,34 @@ final class export_test extends advanced_testcase {
             $this->assertSame('activitylog_noreader', $e->errorcode);
         }
     }
+
+    /**
+     * A format the report does not offer falls back to CSV instead of reaching its writer.
+     */
+    public function test_execute_falls_back_to_csv_for_other_formats(): void {
+        $this->resetAfterTest();
+        set_config('enabled_stores', 'logstore_standard', 'tool_log');
+        get_log_manager(true);
+
+        $course = $this->getDataGenerator()->create_course();
+        $cm = $this->getDataGenerator()->create_module('playergroup', ['course' => $course->id]);
+
+        foreach (['html', 'nosuchformat'] as $format) {
+            ob_start();
+            (new export())->execute(context_module::instance($cm->cmid)->id, $format, $course->shortname);
+            $output = ob_get_clean();
+
+            $this->assertStringContainsString(get_string('report_action', 'mod_playergroup'), $output, $format);
+            $this->assertStringNotContainsString('<t', $output, $format);
+        }
+    }
+
+    /**
+     * No format the reports accept prints the cells as markup: the group names are written by the students.
+     */
+    public function test_accepted_formats_do_not_print_markup(): void {
+        foreach (export::FORMATS as $format) {
+            $this->assertFalse(\core\dataformat::get_format_instance($format)->supports_html(), $format);
+        }
+    }
 }

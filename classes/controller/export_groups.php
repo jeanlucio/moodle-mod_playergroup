@@ -73,6 +73,6 @@ class export_groups {
         $filename = 'playergroup_groups_' . \mod_playergroup\local\text::plain($courseshortname) . '_' . date('Ymd');
 
         // 5. Trigger download using the Moodle native API.
-        \core\dataformat::download_data($filename, $format, $columns, $exportdata);
+        \core\dataformat::download_data($filename, export::resolve_format($format), $columns, $exportdata);
     }
 }

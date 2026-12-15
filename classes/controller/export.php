@@ -25,6 +25,28 @@ namespace mod_playergroup\controller;
  */
 class export {
     /**
+     * Dataformat writers the reports may use, the default first. Only spreadsheets: the cells are plain text,
+     * with the group names the students wrote decoded, and the writers that print markup (html, pdf) do not
+     * escape them, so a name could become a live tag.
+     *
+     * @var string[]
+     */
+    public const FORMATS = ['csv', 'excel', 'ods'];
+
+    /**
+     * Returns the writer to use for a requested format.
+     *
+     * The format comes from an editable query string, so one the reports do not offer gives the default
+     * instead of an error.
+     *
+     * @param string $format The requested dataformat name.
+     * @return string One of {@see self::FORMATS}.
+     */
+    public static function resolve_format(string $format): string {
+        return in_array($format, self::FORMATS, true) ? $format : self::FORMATS[0];
+    }
+
+    /**
      * Executes the export process using Moodle core dataformat.
      *
      * @param int $contextid The activity module context ID.
@@ -50,6 +72,6 @@ class export {
         $filename = 'playergroup_activitylog_' . \mod_playergroup\local\text::plain($courseshortname) . '_' . date('Ymd');
 
         // Trigger download using the Moodle native API.
-        \core\dataformat::download_data($filename, $format, $columns, $exportdata);
+        \core\dataformat::download_data($filename, self::resolve_format($format), $columns, $exportdata);
     }
 }

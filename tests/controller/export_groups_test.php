@@ -161,4 +161,26 @@ final class export_groups_test extends advanced_testcase {
         $this->assertStringContainsString(get_string('groupnomembers', 'mod_playergroup'), $csv);
         $this->assertStringNotContainsString(fullname($creator), $csv);
     }
+
+    /**
+     * A group name is written by a student and decoded for the cell, so it must never reach a writer that
+     * prints markup (html, pdf): "&lt;img&gt;" would become a live tag. Such a request falls back to CSV.
+     */
+    public function test_execute_never_prints_a_group_name_as_markup(): void {
+        $this->resetAfterTest();
+
+        $course = $this->getDataGenerator()->create_course();
+        $cm = $this->getDataGenerator()->create_module('playergroup', ['course' => $course->id]);
+        $this->setUser($this->getDataGenerator()->create_and_enrol($course, 'student'));
+        create_group::execute($cm->cmid, '&lt;img src=x&gt;', '', '🔒', 0, '');
+
+        foreach (['html', 'nosuchformat'] as $format) {
+            ob_start();
+            (new export_groups())->execute($cm->id, $format, $course->shortname);
+            $output = ob_get_clean();
+
+            $this->assertStringContainsString('"<img src=x>",', $output, $format);
+            $this->assertStringNotContainsString('<t', $output, $format);
+        }
+    }
 }
