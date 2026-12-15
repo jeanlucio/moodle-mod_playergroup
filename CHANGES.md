@@ -2,6 +2,14 @@
 
 All notable changes to PlayerGroup are documented in this file.
 
+## [v1.5.2] — 2026-12-15
+
+### Fixed
+
+- The activity log and group report downloads now come only as CSV, Excel or ODS; any other format
+  asked for in the address gives the CSV. The HTML and PDF versions, which the page never offered,
+  treated code typed in a group name as part of the document.
+
 ## [v1.5.1] — 2026-12-10
 
 ### Changed
