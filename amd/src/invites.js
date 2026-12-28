@@ -28,6 +28,8 @@ define([
     'core/str'
 ], function($, Ajax, Notification, Str) {
 
+    let inviteModal = null;
+
     return {
         /**
          * Initialises invite-related event listeners.
@@ -45,7 +47,9 @@ define([
                 }
                 document.body.appendChild(modal);
                 require(['theme_boost/bootstrap/modal'], function(BootstrapModal) {
-                    new BootstrapModal(modal).show();
+                    // Bootstrap 5 adds a listener to the window for each instance, so one is reused.
+                    inviteModal = inviteModal || new BootstrapModal(modal);
+                    inviteModal.show();
                 }, function() {
                     // Fallback for environments where the AMD module is unavailable.
                     $(modal).modal('show');
