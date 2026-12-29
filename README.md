@@ -29,6 +29,8 @@ follow along automatically.
 educational purpose, the PlayerGames ecosystem, usage guide, the full automated test suite and
 coverage, and security details.
 
+🎬 **[Video walkthrough (YouTube)](https://youtu.be/Yd0KZ5aCDrc)** — 2.5-minute overview of the plugin ([also in Portuguese](https://youtu.be/J3Z9tciS_Tg)).
+
 ### 📦 Requirements
 
 | Component | Version |
@@ -83,6 +85,8 @@ professor acompanhem tudo automaticamente.
 📚 **[Documentação completa](https://jeanlucio.github.io/moodle-mod_playergroup/pt.html)** —
 funcionalidades, finalidade educacional, ecossistema PlayerGames, guia de uso, a suíte completa
 de testes automatizados e cobertura, e detalhes de segurança.
+
+🎬 **[Vídeo demonstrativo (YouTube)](https://youtu.be/J3Z9tciS_Tg)** — visão geral de 3 minutos do plugin ([também em inglês](https://youtu.be/Yd0KZ5aCDrc)).
 
 ### 📦 Requisitos
 

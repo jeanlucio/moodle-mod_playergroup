@@ -24,6 +24,11 @@ formato de curso.
 
 <p class="page-hint">👈 Use a barra lateral para pular direto a qualquer seção desta página.</p>
 
+<div class="video-embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/J3Z9tciS_Tg" title="PlayerGroup — Demonstração do plugin para Moodle (Português)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption">🎬 <a href="https://youtu.be/J3Z9tciS_Tg" target="_blank" rel="noopener">Assistir no YouTube (Português)</a> · <a href="https://youtu.be/Yd0KZ5aCDrc" target="_blank" rel="noopener">Watch in English</a></p>
+
 ---
 
 <span id="screenshots"></span>
