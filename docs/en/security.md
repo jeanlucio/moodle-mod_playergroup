@@ -1,4 +1,4 @@
-# 🔐 Security & Compliance
+# 🔐 Security & Privacy
 
 * Capability-based access control (`mod/playergroup:creategroup`, `mod/playergroup:view`, `mod/playergroup:manage`, `mod/playergroup:manageinvites`)
 * Every group operation is scoped by activity instance — a group ID or invite ID from another activity, or another course, is always rejected rather than trusted

@@ -1,4 +1,4 @@
-# 🔐 Segurança e Conformidade
+# 🔐 Segurança e Privacidade
 
 * Controle de acesso baseado em capabilities (`mod/playergroup:creategroup`, `mod/playergroup:view`, `mod/playergroup:manage`, `mod/playergroup:manageinvites`)
 * Toda operação de grupo é isolada por instância da atividade — um ID de grupo ou de convite de outra atividade, ou de outro curso, é sempre rejeitado em vez de aceito
